@@ -1,0 +1,9 @@
+{
+  "name": "ejemplo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Servidor local de prueba",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
