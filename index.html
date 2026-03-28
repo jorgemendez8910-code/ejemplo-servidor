@@ -3,9 +3,130 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ejemplo</title>
+    <title>LAB10 — Servicios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0f1419;
+        --surface: #1a2332;
+        --text: #e8eef4;
+        --accent: #3d8bfd;
+        --accent-hover: #5ba3ff;
+        --glow: rgba(61, 139, 253, 0.25);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "DM Sans", system-ui, sans-serif;
+        background: radial-gradient(ellipse 120% 80% at 50% -20%, var(--glow), transparent),
+          var(--bg);
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+      }
+
+      .card {
+        max-width: 32rem;
+        text-align: center;
+        padding: 2.5rem 2rem;
+        background: var(--surface);
+        border-radius: 1.25rem;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+      }
+
+      .headline {
+        font-size: clamp(1.35rem, 4vw, 1.65rem);
+        font-weight: 600;
+        line-height: 1.45;
+        letter-spacing: -0.02em;
+        margin: 0 0 1.75rem;
+      }
+
+      .headline span {
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      button {
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--bg);
+        background: linear-gradient(180deg, var(--accent-hover), var(--accent));
+        border: none;
+        padding: 0.85rem 1.75rem;
+        border-radius: 999px;
+        cursor: pointer;
+        box-shadow: 0 4px 20px var(--glow);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px var(--glow);
+      }
+
+      button:active {
+        transform: translateY(0);
+      }
+
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      #message {
+        margin-top: 1.5rem;
+        padding: 1rem 1.25rem;
+        border-radius: 0.75rem;
+        background: rgba(61, 139, 253, 0.12);
+        border: 1px solid rgba(61, 139, 253, 0.25);
+        color: #c5dcff;
+        font-size: 1.05rem;
+        line-height: 1.5;
+        opacity: 0;
+        transform: translateY(6px);
+        pointer-events: none;
+        transition: opacity 0.35s ease, transform 0.35s ease;
+      }
+
+      #message.visible {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+    </style>
   </head>
   <body>
-    <p>hola mundo</p>
+    <main class="card">
+      <p class="headline">
+        Ya estoy aprendiendo a montar servicios con <span>LAB10</span>
+      </p>
+      <button type="button" id="nextBtn">Siguiente nivel</button>
+      <p id="message" role="status" aria-live="polite"></p>
+    </main>
+    <script>
+      const btn = document.getElementById("nextBtn");
+      const msg = document.getElementById("message");
+      const text = "Pronto esto te genera muchos ingresos gracias a Dios!";
+
+      btn.addEventListener("click", () => {
+        msg.textContent = text;
+        msg.classList.add("visible");
+      });
+    </script>
   </body>
 </html>
